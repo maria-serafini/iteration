@@ -134,21 +134,10 @@ The inputs are
 
 Function simulates data from a normal and computes sample mean and sd. 
 
-```{r}
-sim_mean_sd = function(n_subj, mu = 3, sigma = 2) { # do not need to specify default values
-  
-   sim_df <-
-     tibble(
-       x = rnorm(n = n_subj, mean = mu, sd = sigma)
-       )
+(We wrote this in a code chunk last time; now it's being sourced)
 
-   sim_df |> 
-     summarize(
-       mu_hat = mean(x), 
-       sigma_hat = sd(x)
-       )
-  
-}
+```{r}
+source("source/sim_mean_sd.R")
 ```
 
 
@@ -248,7 +237,7 @@ data_marj_month =
 data_marj_first = 
   nsduh_html |> 
   html_table() |> 
-  nth(2) |>
+  nth(3) |>
   slice(-1) |> 
   select(-contains("P Value")) |>
   pivot_longer(
@@ -291,5 +280,6 @@ nsduh_import = function(html, table_num) {
 
 nsduh_import(nsduh_html, table_num = 1)
 nsduh_import(nsduh_html, table_num = 2)
+nsduh_import(nsduh_html, table_num = 3)
 ```
 
